@@ -86,3 +86,16 @@ docs/
 .github/workflows/
 ```
 
+## Model til fejlforudsigelse
+
+Forudsiger, om en ladestander går i fejl inden for 24 timer.
+CSV-filerne `ladestander_data.csv` og `ladestander_fejl.csv` skal ligge i `data/`.
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python scripts/train_failure_model.py
+```
+
+Resultaterne skrives til `results/`. Begrundelsen for modelvalget står i
+`results/afsnit_6_modelresultater.md`.
+
