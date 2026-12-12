@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Genererer syntetiske måledata for ladestandere.
 
@@ -22,7 +21,7 @@ Ud over datafilen skrives en "facitliste" over de indlagte fejl
 import argparse
 import csv
 import random
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 # --------------------------------------------------------------------------
 # Indstillinger
@@ -31,20 +30,20 @@ SEED = 42
 ANTAL_STANDERE = 150
 ANTAL_DAGE = 60
 INTERVAL_MIN = 15
-START = datetime(2026, 1, 1, tzinfo=timezone.utc)
+START = datetime(2026, 1, 1, tzinfo=UTC)
 LOKAL_UTC_OFFSET = 1  # Dansk vintertid (bruges til døgnprofilen)
 
 PR_DOEGN = 24 * 60 // INTERVAL_MIN  # 96 målinger pr. døgn
-N = ANTAL_DAGE * PR_DOEGN           # målinger pr. stander
+N = ANTAL_DAGE * PR_DOEGN  # målinger pr. stander
 
 # Andel/antal dårlige data
-ANDEL_TILFAELDIGT_MANGLENDE = 0.007   # enkelte målinger der mangler
-ANTAL_HULLER = 12                     # sammenhængende huller (logger nede)
-HUL_LAENGDE = (4, 48)                 # 1-12 timer
+ANDEL_TILFAELDIGT_MANGLENDE = 0.007  # enkelte målinger der mangler
+ANTAL_HULLER = 12  # sammenhængende huller (logger nede)
+HUL_LAENGDE = (4, 48)  # 1-12 timer
 ANDEL_TOM_EFFEKT = 0.0025
 ANDEL_TOM_SPAENDING = 0.0025
 ANTAL_OUTLIERS = 30
-ANDEL_DUBLETTER = 0.004               # helt identiske rækker
+ANDEL_DUBLETTER = 0.004  # helt identiske rækker
 ANDEL_MODSTRIDENDE_DUBLETTER = 0.001  # samme tidspunkt/stander, andre værdier
 
 # Fejlkoder
@@ -63,25 +62,48 @@ FEJLKODER = {
 }
 
 FEJLTYPER = {
-    "overophedning":   {"varsel": 201, "fejl": 202, "offline": False},
-    "isolationsfejl":  {"varsel": 301, "fejl": 302, "offline": False},
-    "kontaktorfejl":   {"varsel": 401, "fejl": 402, "offline": False},
+    "overophedning": {"varsel": 201, "fejl": 202, "offline": False},
+    "isolationsfejl": {"varsel": 301, "fejl": 302, "offline": False},
+    "kontaktorfejl": {"varsel": 401, "fejl": 402, "offline": False},
     "stroemforsyning": {"varsel": 501, "fejl": 502, "offline": True},
 }
 
 # Standertyper: navn -> (maks effekt kW, sessionslængde i intervaller,
 #                        basis-sandsynlighed for sessionsstart pr. interval)
 STANDERTYPER = {
-    "AC22":  (22.0, (4, 28), 0.045),
-    "DC50":  (50.0, (1, 4), 0.10),
+    "AC22": (22.0, (4, 28), 0.045),
+    "DC50": (50.0, (1, 4), 0.10),
     "DC150": (150.0, (1, 3), 0.12),
 }
 TYPEFORDELING = ["AC22"] * 90 + ["DC50"] * 45 + ["DC150"] * 15
 
 # Relativ sandsynlighed for at en session starter, pr. lokal time
-DOEGNPROFIL = [0.15, 0.10, 0.08, 0.08, 0.10, 0.20, 0.45, 0.80,
-               0.90, 0.70, 0.60, 0.60, 0.65, 0.60, 0.60, 0.70,
-               0.90, 1.00, 1.00, 0.90, 0.70, 0.50, 0.35, 0.25]
+DOEGNPROFIL = [
+    0.15,
+    0.10,
+    0.08,
+    0.08,
+    0.10,
+    0.20,
+    0.45,
+    0.80,
+    0.90,
+    0.70,
+    0.60,
+    0.60,
+    0.65,
+    0.60,
+    0.60,
+    0.70,
+    0.90,
+    1.00,
+    1.00,
+    0.90,
+    0.70,
+    0.50,
+    0.35,
+    0.25,
+]
 
 
 # --------------------------------------------------------------------------
@@ -100,12 +122,14 @@ def opret_standere(rng):
     rng.shuffle(typer)
     standere = []
     for n in range(ANTAL_STANDERE):
-        standere.append({
-            "id": f"CP{n + 1:03d}",
-            "type": typer[n],
-            "popularitet": rng.uniform(0.5, 1.5),
-            "spaending_offset": rng.gauss(0, 2.0),  # lokale netforhold
-        })
+        standere.append(
+            {
+                "id": f"CP{n + 1:03d}",
+                "type": typer[n],
+                "popularitet": rng.uniform(0.5, 1.5),
+                "spaending_offset": rng.gauss(0, 2.0),  # lokale netforhold
+            }
+        )
     return standere
 
 
@@ -119,15 +143,20 @@ def planlaeg_fejl(rng, standere):
             for _forsoeg in range(50):
                 fejltype = rng.choice(sorted(FEJLTYPER))
                 med_varsel = rng.random() < 0.7
-                varsel_laengde = rng.randint(1 * PR_DOEGN, 5 * PR_DOEGN) if med_varsel else 0
+                varsel_laengde = (
+                    rng.randint(1 * PR_DOEGN, 5 * PR_DOEGN) if med_varsel else 0
+                )
                 nede_laengde = rng.randint(24, 3 * PR_DOEGN)  # 6 timer - 3 døgn
                 fejl_start = rng.randint(6 * PR_DOEGN, N - PR_DOEGN)
                 varsel_start = fejl_start - varsel_laengde
                 fejl_slut = min(N, fejl_start + nede_laengde)
                 # Ingen overlap med andre fejl på samme stander (+ 2 døgns luft)
                 luft = 2 * PR_DOEGN
-                if all(varsel_start >= h["fejl_slut"] + luft or fejl_slut + luft <= h["varsel_start"]
-                       for h in egne):
+                if all(
+                    varsel_start >= h["fejl_slut"] + luft
+                    or fejl_slut + luft <= h["varsel_start"]
+                    for h in egne
+                ):
                     h = {
                         "stander_id": s["id"],
                         "fejltype": fejltype,
@@ -163,9 +192,9 @@ def generer_stander(rng, s, egne_haendelser):
     er_dc = s["type"].startswith("DC")
     raekker = []
 
-    session_rest = 0     # intervaller tilbage i aktuel session
+    session_rest = 0  # intervaller tilbage i aktuel session
     session_len = 0
-    session_maal = 0.0   # mål-effekt for session
+    session_maal = 0.0  # mål-effekt for session
 
     for i in range(N):
         t = tidspunkt(i)
@@ -196,14 +225,20 @@ def generer_stander(rng, s, egne_haendelser):
                 if er_dc:
                     session_maal = maks_kw * rng.uniform(0.5, 0.95)
                 else:
-                    session_maal = min(maks_kw, rng.choice([3.7, 7.4, 11.0, 11.0, 22.0]))
+                    session_maal = min(
+                        maks_kw, rng.choice([3.7, 7.4, 11.0, 11.0, 22.0])
+                    )
 
         effekt = 0.0
         if session_rest > 0:
             nr = session_len - session_rest  # 0-baseret nr. i session
             if er_dc:
                 # DC: effekten falder hen over sessionen (batteriet fyldes)
-                effekt = session_maal * (1 - 0.35 * nr / max(1, session_len)) * rng.uniform(0.95, 1.02)
+                effekt = (
+                    session_maal
+                    * (1 - 0.35 * nr / max(1, session_len))
+                    * rng.uniform(0.95, 1.02)
+                )
             else:
                 effekt = session_maal * rng.uniform(0.94, 1.0)
             if session_rest == 1:
@@ -234,22 +269,27 @@ def generer_stander(rng, s, egne_haendelser):
 
         # ---- Varselsperiode: flere og flere varselskoder ---------------------
         if tilstand == "varsel":
-            if rng.random() < 0.03 + 0.55 * fremdrift ** 2:
+            if rng.random() < 0.03 + 0.55 * fremdrift**2:
                 fejlkode = h["varselskode"]
             if h["fejltype"] == "overophedning" and effekt > 0:
-                effekt *= 1 - 0.5 * fremdrift * rng.random()     # nedregulering
+                effekt *= 1 - 0.5 * fremdrift * rng.random()  # nedregulering
             elif h["fejltype"] == "stroemforsyning":
-                stoej += 12 * fremdrift                          # ustabil spænding
+                stoej += 12 * fremdrift  # ustabil spænding
                 drift = -15 * fremdrift
             elif h["fejltype"] == "kontaktorfejl" and session_rest > 0:
                 if rng.random() < 0.3 * fremdrift:
-                    session_rest = 0                             # afbrudte sessioner
-            elif h["fejltype"] == "isolationsfejl":
-                if rng.random() < 0.05 * fremdrift:
-                    heartbeat = 0
+                    session_rest = 0  # afbrudte sessioner
+            elif h["fejltype"] == "isolationsfejl" and rng.random() < 0.05 * fremdrift:
+                heartbeat = 0
 
-        spaending = (400 + s["spaending_offset"] + aftenspids + belastning
-                     + drift + rng.gauss(0, stoej))
+        spaending = (
+            400
+            + s["spaending_offset"]
+            + aftenspids
+            + belastning
+            + drift
+            + rng.gauss(0, stoej)
+        )
         raekker.append([i, s["id"], effekt, spaending, fejlkode, heartbeat])
 
     return raekker
@@ -294,7 +334,9 @@ def tilfoej_daarlige_data(rng, raekker, standere):
     # 4) Få outliers (sensor-/registreringsfejl)
     for _ in range(ANTAL_OUTLIERS):
         r = rng.choice(raekker)
-        slags = rng.choice(["spaending_nul", "spaending_hoej", "effekt_negativ", "effekt_hoej"])
+        slags = rng.choice(
+            ["spaending_nul", "spaending_hoej", "effekt_negativ", "effekt_hoej"]
+        )
         if slags == "spaending_nul":
             r[3] = 0.0
         elif slags == "spaending_hoej":
@@ -310,9 +352,9 @@ def tilfoej_daarlige_data(rng, raekker, standere):
     for r in raekker:
         x = rng.random()
         if x < ANDEL_DUBLETTER:
-            nye.append(list(r))                      # identisk
+            nye.append(list(r))  # identisk
         elif x < ANDEL_DUBLETTER + ANDEL_MODSTRIDENDE_DUBLETTER:
-            d = list(r)                              # samme nøgle, andre værdier
+            d = list(r)  # samme nøgle, andre værdier
             if d[2] is not None:
                 d[2] = d[2] * rng.uniform(0.5, 1.5)
             if d[3] is not None:
@@ -336,7 +378,16 @@ def fmt(v, dec):
 def skriv_data(sti, raekker):
     with open(sti, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["tidspunkt", "stander_id", "effekt_kw", "spaending_v", "fejlkode", "heartbeat"])
+        w.writerow(
+            [
+                "tidspunkt",
+                "stander_id",
+                "effekt_kw",
+                "spaending_v",
+                "fejlkode",
+                "heartbeat",
+            ]
+        )
         for i, sid, effekt, spaending, kode, hb in raekker:
             w.writerow([tid_str(i), sid, fmt(effekt, 2), fmt(spaending, 1), kode, hb])
 
@@ -345,26 +396,51 @@ def skriv_fejl(sti, haendelser, standere):
     typer = {s["id"]: s["type"] for s in standere}
     with open(sti, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["stander_id", "standertype", "fejltype", "med_varsel", "varsel_start",
-                    "fejl_start", "fejl_slut", "varselskode", "fejlkode", "beskrivelse"])
+        w.writerow(
+            [
+                "stander_id",
+                "standertype",
+                "fejltype",
+                "med_varsel",
+                "varsel_start",
+                "fejl_start",
+                "fejl_slut",
+                "varselskode",
+                "fejlkode",
+                "beskrivelse",
+            ]
+        )
         for h in sorted(haendelser, key=lambda h: (h["fejl_start"], h["stander_id"])):
-            w.writerow([
-                h["stander_id"], typer[h["stander_id"]], h["fejltype"],
-                int(h["med_varsel"]),
-                tid_str(h["varsel_start"]) if h["med_varsel"] else "",
-                tid_str(h["fejl_start"]), tid_str(h["fejl_slut"]),
-                h["varselskode"] if h["med_varsel"] else "",
-                h["fejlkode"], FEJLKODER[h["fejlkode"]],
-            ])
+            w.writerow(
+                [
+                    h["stander_id"],
+                    typer[h["stander_id"]],
+                    h["fejltype"],
+                    int(h["med_varsel"]),
+                    tid_str(h["varsel_start"]) if h["med_varsel"] else "",
+                    tid_str(h["fejl_start"]),
+                    tid_str(h["fejl_slut"]),
+                    h["varselskode"] if h["med_varsel"] else "",
+                    h["fejlkode"],
+                    FEJLKODER[h["fejlkode"]],
+                ]
+            )
 
 
 # --------------------------------------------------------------------------
 def main():
     parser = argparse.ArgumentParser(description="Generér syntetiske ladestanderdata.")
-    parser.add_argument("--seed", type=int, default=SEED, help=f"Seed (standard: {SEED})")
-    parser.add_argument("--output", default="ladestander_data.csv", help="Datafil (CSV)")
-    parser.add_argument("--fejl-output", default="ladestander_fejl.csv",
-                        help="Facitliste over indlagte fejl (CSV)")
+    parser.add_argument(
+        "--seed", type=int, default=SEED, help=f"Seed (standard: {SEED})"
+    )
+    parser.add_argument(
+        "--output", default="ladestander_data.csv", help="Datafil (CSV)"
+    )
+    parser.add_argument(
+        "--fejl-output",
+        default="ladestander_fejl.csv",
+        help="Facitliste over indlagte fejl (CSV)",
+    )
     args = parser.parse_args()
 
     rng = random.Random(args.seed)
@@ -384,10 +460,14 @@ def main():
 
     med_varsel = sum(h["med_varsel"] for h in haendelser)
     print(f"Seed: {args.seed}")
-    print(f"Standere: {ANTAL_STANDERE}, dage: {ANTAL_DAGE}, interval: {INTERVAL_MIN} min")
+    print(
+        f"Standere: {ANTAL_STANDERE}, dage: {ANTAL_DAGE}, interval: {INTERVAL_MIN} min"
+    )
     print(f"Forventede målinger: {rene:,}  ->  rækker i fil: {len(raekker):,}")
-    print(f"Fejl indlagt: {len(haendelser)} ({med_varsel} med varsel, "
-          f"{len(haendelser) - med_varsel} uden)")
+    print(
+        f"Fejl indlagt: {len(haendelser)} ({med_varsel} med varsel, "
+        f"{len(haendelser) - med_varsel} uden)"
+    )
     print("Dårlige data: " + ", ".join(f"{k}={v}" for k, v in stat.items()))
     print(f"Skrevet: {args.output} og {args.fejl_output}")
 
