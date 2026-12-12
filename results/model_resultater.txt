@@ -1,0 +1,18 @@
+Rækker: træning 143,688, validering 31,227, test 59,162; positive i test: 1,199
+
+model                       Logistisk regression Random forest Simpel regel (fejlkode)
+recall_timer                            0.700584      0.689741                0.785655
+praecision_timer                        0.337079      0.360192                0.036519
+tp                                           840           827                     942
+fp                                          1652          1469                   24853
+fn                                           359           372                     257
+fejl_fundet                                38/52         40/52                   46/52
+med_varsel                                 38/38         38/38                   38/38
+uden_varsel                                 0/14          2/14                    8/14
+falske_alarmepisoder_pr_dag               4.2457     13.621622               46.525799
+taerskel                                0.520587      0.101577                     NaN
+val_f2                                   0.51236      0.501316                     NaN
+average_precision                       0.253855       0.51651                     NaN
+praecision_ved_recall_70                0.346249      0.302812                     NaN
+
+Valgt model (højest F2 på validering): Logistisk regression
