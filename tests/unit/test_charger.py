@@ -1,6 +1,6 @@
 """Unit tests for Charger Monitoring (issue #6). Mønster: Arrange – Act – Assert."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -13,7 +13,7 @@ from voltedge.monitoring.domain.charger import (
     TelemetryReading,
 )
 
-NU = datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc)
+NU = datetime(2026, 12, 13, 12, 0, tzinfo=UTC)
 SENERE = NU + timedelta(minutes=5)
 
 
