@@ -7,7 +7,7 @@ Tre byggesten fra DDD:
 
 Forretningsregler (håndhæves HER, ikke i API'et):
   1. En stander har højst én åben alarm.
-  2. Ugyldige målinger afvises.
+  2. Ugyldige målinger afvises (negative, uendelige og fysisk umulige værdier).
 """
 
 import math
@@ -29,6 +29,12 @@ class NoOpenAlarmError(Exception):
     """Der er ingen åben alarm at lukke."""
 
 
+# Fysisk mulige værdier. Uden for disse regnes en måling som sensorfejl (case A4.1).
+# De samme grænser bruges i scripts/train_failure_model.py (VOLT_RANGE og MAX_KW).
+VOLTAGE_RANGE_V = (300.0, 500.0)
+MAX_POWER_KW = 400.0
+
+
 class ChargerStatus(str, Enum):  # jf. case A7.1
     AVAILABLE = "available"
     OCCUPIED = "occupied"
@@ -42,15 +48,24 @@ class TelemetryReading:
     timestamp: datetime
     power_kw: float
     voltage_v: float
-    current_a: float
-    error_code: str | None = None
+    current_a: float | None = None  # findes ikke i alle datakilder
+    error_code: str | None = None  # None = ingen fejl
+    heartbeat_ok: bool = True  # False = standeren udeblev med sit heartbeat
 
     def __post_init__(self) -> None:
-        # Regel 2: de tre tal skal være endelige og ikke negative
-        for tal in ("power_kw", "voltage_v", "current_a"):
-            værdi = getattr(self, tal)
-            if not math.isfinite(værdi) or værdi < 0:
-                raise InvalidTelemetryReadingError(f"{tal} skal være ≥ 0 og endeligt")
+        # Regel 2a: tallene skal være endelige og ikke negative
+        tal = {"power_kw": self.power_kw, "voltage_v": self.voltage_v}
+        if self.current_a is not None:
+            tal["current_a"] = self.current_a
+        for navn, vaerdi in tal.items():
+            if not math.isfinite(vaerdi) or vaerdi < 0:
+                raise InvalidTelemetryReadingError(f"{navn} skal være ≥ 0 og endeligt")
+        # Regel 2b: og fysisk mulige (ellers er det en sensorfejl)
+        if self.power_kw > MAX_POWER_KW:
+            raise InvalidTelemetryReadingError(f"power_kw over {MAX_POWER_KW}")
+        low, high = VOLTAGE_RANGE_V
+        if not low <= self.voltage_v <= high:
+            raise InvalidTelemetryReadingError(f"voltage_v uden for {low}-{high}")
         # En fejlkode må ikke være tom tekst (None = ingen fejl)
         if self.error_code is not None and not self.error_code.strip():
             raise InvalidTelemetryReadingError("error_code må ikke være tom")
