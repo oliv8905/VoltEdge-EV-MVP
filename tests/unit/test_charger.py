@@ -18,7 +18,7 @@ SENERE = NU + timedelta(minutes=5)
 
 
 def måling(**kw) -> TelemetryReading:
-    return TelemetryReading(**{"timestamp": NU, "power_kw": 7.4, "voltage_v": 230.0,
+    return TelemetryReading(**{"timestamp": NU, "power_kw": 7.4, "voltage_v": 400.0,
                                "current_a": 32.0, **kw})
 
 
@@ -37,6 +37,25 @@ def test_tom_fejlkode_afvises():
 
 def test_gyldig_maaling_inkl_nul_effekt():
     assert måling(power_kw=0).power_kw == 0
+
+
+def test_strom_er_valgfri_og_heartbeat_har_default():
+    r = TelemetryReading(timestamp=NU, power_kw=7.4, voltage_v=400.0)
+    assert r.current_a is None and r.heartbeat_ok is True
+
+
+@pytest.mark.parametrize("felt, urealistisk", [
+    ("voltage_v", 9999.0), ("voltage_v", 0.0), ("voltage_v", 299.9), ("voltage_v", 500.1),
+    ("power_kw", 400.1), ("power_kw", 1448.0),
+])
+def test_fysisk_umulige_vaerdier_afvises(felt, urealistisk):
+    with pytest.raises(InvalidTelemetryReadingError):
+        måling(**{felt: urealistisk})
+
+
+def test_graensevaerdier_accepteres():
+    assert måling(voltage_v=300.0, power_kw=400.0).voltage_v == 300.0
+    assert måling(voltage_v=500.0).voltage_v == 500.0
 
 
 # --- Regel 1: højst én åben alarm ---
