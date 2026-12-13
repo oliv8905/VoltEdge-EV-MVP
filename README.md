@@ -98,4 +98,4 @@ python scripts/train_failure_model.py
 
 Resultaterne skrives til `results/`. Begrundelsen for modelvalget står i
 `results/afsnit_6_modelresultater.md`.
-
+Gruppens beslutning om ML-modellen er dokumenteret i [issue #1](../../issues/1).
