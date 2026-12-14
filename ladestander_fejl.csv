@@ -1,0 +1,160 @@
+stander_id,standertype,fejltype,med_varsel,varsel_start,fejl_start,fejl_slut,varselskode,fejlkode,beskrivelse
+CP120,AC22,overophedning,0,,2026-01-07T12:30:00Z,2026-01-09T15:15:00Z,,202,Overophedning - nedlukning
+CP128,AC22,isolationsfejl,1,2026-01-03T11:00:00Z,2026-01-07T15:30:00Z,2026-01-08T04:30:00Z,301,302,Isolationsfejl - nedlukning
+CP043,DC50,kontaktorfejl,1,2026-01-04T10:15:00Z,2026-01-08T01:00:00Z,2026-01-08T20:00:00Z,401,402,Kontaktorfejl - nedlukning
+CP104,AC22,overophedning,0,,2026-01-09T04:45:00Z,2026-01-10T00:45:00Z,,202,Overophedning - nedlukning
+CP077,DC50,isolationsfejl,1,2026-01-04T18:30:00Z,2026-01-09T11:15:00Z,2026-01-11T07:30:00Z,301,302,Isolationsfejl - nedlukning
+CP118,DC50,isolationsfejl,1,2026-01-04T23:15:00Z,2026-01-09T11:15:00Z,2026-01-11T03:15:00Z,301,302,Isolationsfejl - nedlukning
+CP097,AC22,overophedning,1,2026-01-09T06:00:00Z,2026-01-10T20:45:00Z,2026-01-11T20:30:00Z,201,202,Overophedning - nedlukning
+CP006,AC22,kontaktorfejl,1,2026-01-06T13:45:00Z,2026-01-11T06:45:00Z,2026-01-14T00:00:00Z,401,402,Kontaktorfejl - nedlukning
+CP103,AC22,stroemforsyning,1,2026-01-09T04:30:00Z,2026-01-11T07:30:00Z,2026-01-11T16:00:00Z,501,502,Strømforsyningsfejl - stander offline
+CP044,AC22,stroemforsyning,1,2026-01-08T13:30:00Z,2026-01-11T09:00:00Z,2026-01-12T14:30:00Z,501,502,Strømforsyningsfejl - stander offline
+CP148,AC22,isolationsfejl,0,,2026-01-12T14:45:00Z,2026-01-14T15:30:00Z,,302,Isolationsfejl - nedlukning
+CP028,AC22,overophedning,1,2026-01-08T08:30:00Z,2026-01-12T21:00:00Z,2026-01-15T02:15:00Z,201,202,Overophedning - nedlukning
+CP120,AC22,kontaktorfejl,0,,2026-01-12T22:30:00Z,2026-01-15T07:45:00Z,,402,Kontaktorfejl - nedlukning
+CP132,DC50,kontaktorfejl,1,2026-01-08T14:00:00Z,2026-01-13T03:30:00Z,2026-01-15T06:45:00Z,401,402,Kontaktorfejl - nedlukning
+CP110,AC22,stroemforsyning,0,,2026-01-13T06:30:00Z,2026-01-15T21:15:00Z,,502,Strømforsyningsfejl - stander offline
+CP026,DC150,stroemforsyning,1,2026-01-08T16:00:00Z,2026-01-13T11:30:00Z,2026-01-14T18:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP010,AC22,stroemforsyning,1,2026-01-11T03:30:00Z,2026-01-13T14:30:00Z,2026-01-16T04:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP124,AC22,isolationsfejl,1,2026-01-09T16:00:00Z,2026-01-13T23:00:00Z,2026-01-14T11:15:00Z,301,302,Isolationsfejl - nedlukning
+CP019,AC22,stroemforsyning,1,2026-01-10T17:45:00Z,2026-01-13T23:30:00Z,2026-01-15T13:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP018,AC22,isolationsfejl,0,,2026-01-14T03:45:00Z,2026-01-14T13:00:00Z,,302,Isolationsfejl - nedlukning
+CP047,AC22,isolationsfejl,1,2026-01-10T06:15:00Z,2026-01-14T06:15:00Z,2026-01-16T03:00:00Z,301,302,Isolationsfejl - nedlukning
+CP137,AC22,stroemforsyning,0,,2026-01-14T12:15:00Z,2026-01-16T16:30:00Z,,502,Strømforsyningsfejl - stander offline
+CP088,AC22,isolationsfejl,1,2026-01-09T19:00:00Z,2026-01-14T16:30:00Z,2026-01-15T15:15:00Z,301,302,Isolationsfejl - nedlukning
+CP092,DC50,stroemforsyning,0,,2026-01-14T16:45:00Z,2026-01-16T21:30:00Z,,502,Strømforsyningsfejl - stander offline
+CP071,AC22,isolationsfejl,1,2026-01-11T10:00:00Z,2026-01-15T13:30:00Z,2026-01-17T13:45:00Z,301,302,Isolationsfejl - nedlukning
+CP005,AC22,kontaktorfejl,1,2026-01-11T10:15:00Z,2026-01-16T02:15:00Z,2026-01-16T08:45:00Z,401,402,Kontaktorfejl - nedlukning
+CP093,AC22,overophedning,1,2026-01-11T20:15:00Z,2026-01-16T05:45:00Z,2026-01-18T11:15:00Z,201,202,Overophedning - nedlukning
+CP064,DC150,isolationsfejl,1,2026-01-15T04:30:00Z,2026-01-16T16:15:00Z,2026-01-18T03:00:00Z,301,302,Isolationsfejl - nedlukning
+CP102,AC22,overophedning,1,2026-01-14T22:45:00Z,2026-01-17T10:00:00Z,2026-01-18T16:15:00Z,201,202,Overophedning - nedlukning
+CP116,AC22,kontaktorfejl,1,2026-01-13T07:15:00Z,2026-01-17T10:15:00Z,2026-01-19T10:15:00Z,401,402,Kontaktorfejl - nedlukning
+CP017,DC50,stroemforsyning,0,,2026-01-17T21:15:00Z,2026-01-20T15:00:00Z,,502,Strømforsyningsfejl - stander offline
+CP067,AC22,kontaktorfejl,1,2026-01-14T11:00:00Z,2026-01-18T15:30:00Z,2026-01-21T14:30:00Z,401,402,Kontaktorfejl - nedlukning
+CP072,DC50,stroemforsyning,1,2026-01-15T20:45:00Z,2026-01-19T07:00:00Z,2026-01-19T14:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP001,AC22,kontaktorfejl,1,2026-01-17T09:00:00Z,2026-01-19T13:45:00Z,2026-01-20T21:00:00Z,401,402,Kontaktorfejl - nedlukning
+CP103,AC22,kontaktorfejl,1,2026-01-17T08:15:00Z,2026-01-19T14:00:00Z,2026-01-21T14:00:00Z,401,402,Kontaktorfejl - nedlukning
+CP052,DC50,kontaktorfejl,1,2026-01-15T19:30:00Z,2026-01-19T17:00:00Z,2026-01-21T03:45:00Z,401,402,Kontaktorfejl - nedlukning
+CP146,AC22,kontaktorfejl,1,2026-01-16T08:00:00Z,2026-01-19T20:45:00Z,2026-01-22T18:45:00Z,401,402,Kontaktorfejl - nedlukning
+CP142,AC22,overophedning,0,,2026-01-19T21:00:00Z,2026-01-21T19:15:00Z,,202,Overophedning - nedlukning
+CP113,AC22,stroemforsyning,1,2026-01-17T16:00:00Z,2026-01-20T00:30:00Z,2026-01-22T06:15:00Z,501,502,Strømforsyningsfejl - stander offline
+CP028,AC22,stroemforsyning,0,,2026-01-20T01:15:00Z,2026-01-22T18:00:00Z,,502,Strømforsyningsfejl - stander offline
+CP049,DC50,isolationsfejl,1,2026-01-18T10:30:00Z,2026-01-20T08:30:00Z,2026-01-21T00:00:00Z,301,302,Isolationsfejl - nedlukning
+CP063,AC22,stroemforsyning,1,2026-01-16T03:45:00Z,2026-01-20T12:15:00Z,2026-01-22T00:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP009,AC22,stroemforsyning,0,,2026-01-20T13:45:00Z,2026-01-23T04:45:00Z,,502,Strømforsyningsfejl - stander offline
+CP022,DC50,kontaktorfejl,1,2026-01-18T22:45:00Z,2026-01-21T07:30:00Z,2026-01-23T12:30:00Z,401,402,Kontaktorfejl - nedlukning
+CP078,AC22,kontaktorfejl,1,2026-01-18T07:30:00Z,2026-01-21T12:00:00Z,2026-01-22T17:00:00Z,401,402,Kontaktorfejl - nedlukning
+CP130,DC50,isolationsfejl,1,2026-01-17T00:15:00Z,2026-01-21T23:45:00Z,2026-01-24T12:45:00Z,301,302,Isolationsfejl - nedlukning
+CP086,DC50,kontaktorfejl,1,2026-01-20T08:15:00Z,2026-01-23T05:15:00Z,2026-01-24T15:15:00Z,401,402,Kontaktorfejl - nedlukning
+CP038,AC22,overophedning,1,2026-01-21T04:45:00Z,2026-01-23T10:15:00Z,2026-01-24T07:30:00Z,201,202,Overophedning - nedlukning
+CP141,DC50,kontaktorfejl,1,2026-01-22T01:30:00Z,2026-01-23T20:00:00Z,2026-01-25T10:45:00Z,401,402,Kontaktorfejl - nedlukning
+CP021,DC50,isolationsfejl,0,,2026-01-24T00:15:00Z,2026-01-25T13:45:00Z,,302,Isolationsfejl - nedlukning
+CP088,AC22,overophedning,1,2026-01-20T22:00:00Z,2026-01-24T03:00:00Z,2026-01-25T07:15:00Z,201,202,Overophedning - nedlukning
+CP048,DC150,isolationsfejl,0,,2026-01-25T00:00:00Z,2026-01-26T08:30:00Z,,302,Isolationsfejl - nedlukning
+CP020,AC22,isolationsfejl,0,,2026-01-26T03:00:00Z,2026-01-28T05:45:00Z,,302,Isolationsfejl - nedlukning
+CP091,DC150,isolationsfejl,1,2026-01-24T20:30:00Z,2026-01-26T06:00:00Z,2026-01-27T06:00:00Z,301,302,Isolationsfejl - nedlukning
+CP054,AC22,overophedning,1,2026-01-25T09:30:00Z,2026-01-26T12:45:00Z,2026-01-27T06:15:00Z,201,202,Overophedning - nedlukning
+CP033,AC22,isolationsfejl,1,2026-01-25T14:00:00Z,2026-01-27T14:15:00Z,2026-01-28T07:00:00Z,301,302,Isolationsfejl - nedlukning
+CP066,DC150,overophedning,1,2026-01-24T05:15:00Z,2026-01-27T19:00:00Z,2026-01-30T13:15:00Z,201,202,Overophedning - nedlukning
+CP090,DC50,overophedning,1,2026-01-26T11:30:00Z,2026-01-28T22:15:00Z,2026-01-30T01:15:00Z,201,202,Overophedning - nedlukning
+CP106,AC22,kontaktorfejl,1,2026-01-28T13:15:00Z,2026-01-29T15:15:00Z,2026-01-30T19:30:00Z,401,402,Kontaktorfejl - nedlukning
+CP125,AC22,stroemforsyning,1,2026-01-26T22:45:00Z,2026-01-30T07:15:00Z,2026-02-01T18:15:00Z,501,502,Strømforsyningsfejl - stander offline
+CP084,DC50,overophedning,1,2026-01-25T21:45:00Z,2026-01-30T10:00:00Z,2026-02-01T18:30:00Z,201,202,Overophedning - nedlukning
+CP111,DC150,overophedning,1,2026-01-29T02:45:00Z,2026-01-30T11:00:00Z,2026-01-31T09:00:00Z,201,202,Overophedning - nedlukning
+CP009,AC22,stroemforsyning,1,2026-01-25T15:45:00Z,2026-01-30T15:45:00Z,2026-02-01T05:15:00Z,501,502,Strømforsyningsfejl - stander offline
+CP030,DC50,overophedning,1,2026-01-28T11:45:00Z,2026-01-30T19:00:00Z,2026-01-31T12:00:00Z,201,202,Overophedning - nedlukning
+CP051,DC50,stroemforsyning,1,2026-01-28T21:30:00Z,2026-01-31T03:00:00Z,2026-02-01T21:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP148,AC22,overophedning,1,2026-01-26T15:00:00Z,2026-01-31T05:45:00Z,2026-02-02T13:00:00Z,201,202,Overophedning - nedlukning
+CP086,DC50,isolationsfejl,0,,2026-01-31T10:00:00Z,2026-02-03T07:30:00Z,,302,Isolationsfejl - nedlukning
+CP062,AC22,isolationsfejl,1,2026-01-27T15:30:00Z,2026-01-31T13:45:00Z,2026-02-01T12:30:00Z,301,302,Isolationsfejl - nedlukning
+CP134,DC150,stroemforsyning,0,,2026-01-31T16:45:00Z,2026-02-03T04:00:00Z,,502,Strømforsyningsfejl - stander offline
+CP065,AC22,isolationsfejl,1,2026-01-30T02:00:00Z,2026-01-31T21:30:00Z,2026-02-03T19:15:00Z,301,302,Isolationsfejl - nedlukning
+CP034,DC150,stroemforsyning,0,,2026-02-01T02:30:00Z,2026-02-01T20:15:00Z,,502,Strømforsyningsfejl - stander offline
+CP039,DC50,overophedning,0,,2026-02-01T06:30:00Z,2026-02-02T13:15:00Z,,202,Overophedning - nedlukning
+CP087,DC50,kontaktorfejl,1,2026-01-29T00:15:00Z,2026-02-02T08:30:00Z,2026-02-02T19:30:00Z,401,402,Kontaktorfejl - nedlukning
+CP150,AC22,stroemforsyning,1,2026-01-28T15:30:00Z,2026-02-02T10:00:00Z,2026-02-03T02:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP023,AC22,isolationsfejl,0,,2026-02-02T13:00:00Z,2026-02-03T15:45:00Z,,302,Isolationsfejl - nedlukning
+CP133,AC22,isolationsfejl,1,2026-01-30T06:15:00Z,2026-02-02T17:00:00Z,2026-02-03T08:45:00Z,301,302,Isolationsfejl - nedlukning
+CP073,AC22,stroemforsyning,1,2026-01-31T06:30:00Z,2026-02-03T00:30:00Z,2026-02-05T07:00:00Z,501,502,Strømforsyningsfejl - stander offline
+CP070,AC22,stroemforsyning,1,2026-01-30T23:00:00Z,2026-02-03T03:30:00Z,2026-02-03T15:00:00Z,501,502,Strømforsyningsfejl - stander offline
+CP018,AC22,overophedning,1,2026-02-01T18:15:00Z,2026-02-03T21:15:00Z,2026-02-06T13:15:00Z,201,202,Overophedning - nedlukning
+CP130,DC50,kontaktorfejl,0,,2026-02-03T23:45:00Z,2026-02-05T18:45:00Z,,402,Kontaktorfejl - nedlukning
+CP031,AC22,kontaktorfejl,0,,2026-02-04T16:45:00Z,2026-02-06T23:15:00Z,,402,Kontaktorfejl - nedlukning
+CP072,DC50,stroemforsyning,0,,2026-02-04T21:15:00Z,2026-02-06T13:00:00Z,,502,Strømforsyningsfejl - stander offline
+CP091,DC150,stroemforsyning,0,,2026-02-04T21:30:00Z,2026-02-06T17:15:00Z,,502,Strømforsyningsfejl - stander offline
+CP113,AC22,kontaktorfejl,1,2026-02-02T17:00:00Z,2026-02-04T22:00:00Z,2026-02-07T08:45:00Z,401,402,Kontaktorfejl - nedlukning
+CP068,AC22,overophedning,0,,2026-02-05T00:00:00Z,2026-02-07T11:00:00Z,,202,Overophedning - nedlukning
+CP057,AC22,stroemforsyning,0,,2026-02-05T16:30:00Z,2026-02-08T10:30:00Z,,502,Strømforsyningsfejl - stander offline
+CP149,AC22,kontaktorfejl,1,2026-02-01T17:45:00Z,2026-02-05T20:15:00Z,2026-02-06T20:15:00Z,401,402,Kontaktorfejl - nedlukning
+CP117,DC50,kontaktorfejl,1,2026-02-03T16:30:00Z,2026-02-05T21:00:00Z,2026-02-06T16:45:00Z,401,402,Kontaktorfejl - nedlukning
+CP140,AC22,isolationsfejl,1,2026-02-03T22:15:00Z,2026-02-05T23:00:00Z,2026-02-08T01:30:00Z,301,302,Isolationsfejl - nedlukning
+CP037,DC50,stroemforsyning,0,,2026-02-06T00:30:00Z,2026-02-08T00:45:00Z,,502,Strømforsyningsfejl - stander offline
+CP077,DC50,isolationsfejl,1,2026-02-05T07:00:00Z,2026-02-06T14:00:00Z,2026-02-08T09:30:00Z,301,302,Isolationsfejl - nedlukning
+CP101,DC50,kontaktorfejl,0,,2026-02-07T08:15:00Z,2026-02-08T02:45:00Z,,402,Kontaktorfejl - nedlukning
+CP145,AC22,overophedning,1,2026-02-06T06:15:00Z,2026-02-07T11:00:00Z,2026-02-08T00:15:00Z,201,202,Overophedning - nedlukning
+CP099,DC150,stroemforsyning,1,2026-02-05T03:00:00Z,2026-02-07T14:45:00Z,2026-02-08T00:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP122,AC22,isolationsfejl,1,2026-02-04T06:30:00Z,2026-02-08T02:15:00Z,2026-02-09T11:45:00Z,301,302,Isolationsfejl - nedlukning
+CP004,DC50,isolationsfejl,1,2026-02-04T09:45:00Z,2026-02-08T18:15:00Z,2026-02-10T01:00:00Z,301,302,Isolationsfejl - nedlukning
+CP146,AC22,isolationsfejl,1,2026-02-07T07:45:00Z,2026-02-08T19:15:00Z,2026-02-11T18:00:00Z,301,302,Isolationsfejl - nedlukning
+CP097,AC22,kontaktorfejl,0,,2026-02-09T03:45:00Z,2026-02-10T03:00:00Z,,402,Kontaktorfejl - nedlukning
+CP016,AC22,kontaktorfejl,1,2026-02-05T14:15:00Z,2026-02-09T04:15:00Z,2026-02-09T13:45:00Z,401,402,Kontaktorfejl - nedlukning
+CP014,DC150,stroemforsyning,1,2026-02-07T03:15:00Z,2026-02-09T05:30:00Z,2026-02-11T17:15:00Z,501,502,Strømforsyningsfejl - stander offline
+CP015,DC50,isolationsfejl,0,,2026-02-09T06:30:00Z,2026-02-11T02:30:00Z,,302,Isolationsfejl - nedlukning
+CP053,AC22,overophedning,1,2026-02-06T20:30:00Z,2026-02-10T08:15:00Z,2026-02-12T05:00:00Z,201,202,Overophedning - nedlukning
+CP147,AC22,kontaktorfejl,1,2026-02-08T09:00:00Z,2026-02-10T21:00:00Z,2026-02-13T04:30:00Z,401,402,Kontaktorfejl - nedlukning
+CP058,AC22,overophedning,1,2026-02-09T06:30:00Z,2026-02-11T03:00:00Z,2026-02-13T03:00:00Z,201,202,Overophedning - nedlukning
+CP062,AC22,isolationsfejl,1,2026-02-07T09:00:00Z,2026-02-11T06:15:00Z,2026-02-13T23:15:00Z,301,302,Isolationsfejl - nedlukning
+CP013,AC22,kontaktorfejl,0,,2026-02-11T09:30:00Z,2026-02-11T23:30:00Z,,402,Kontaktorfejl - nedlukning
+CP098,AC22,stroemforsyning,1,2026-02-06T12:30:00Z,2026-02-11T09:30:00Z,2026-02-12T11:15:00Z,501,502,Strømforsyningsfejl - stander offline
+CP083,DC50,kontaktorfejl,1,2026-02-09T08:45:00Z,2026-02-12T04:45:00Z,2026-02-14T01:00:00Z,401,402,Kontaktorfejl - nedlukning
+CP109,AC22,isolationsfejl,1,2026-02-08T19:45:00Z,2026-02-12T09:00:00Z,2026-02-14T18:15:00Z,301,302,Isolationsfejl - nedlukning
+CP118,DC50,overophedning,1,2026-02-10T03:15:00Z,2026-02-12T14:45:00Z,2026-02-14T01:30:00Z,201,202,Overophedning - nedlukning
+CP114,AC22,stroemforsyning,1,2026-02-11T09:30:00Z,2026-02-12T20:15:00Z,2026-02-13T14:00:00Z,501,502,Strømforsyningsfejl - stander offline
+CP054,AC22,stroemforsyning,1,2026-02-08T16:15:00Z,2026-02-12T20:45:00Z,2026-02-13T07:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP076,DC150,overophedning,0,,2026-02-13T00:45:00Z,2026-02-13T18:15:00Z,,202,Overophedning - nedlukning
+CP108,AC22,isolationsfejl,0,,2026-02-14T06:00:00Z,2026-02-17T00:45:00Z,,302,Isolationsfejl - nedlukning
+CP111,DC150,overophedning,1,2026-02-10T12:45:00Z,2026-02-14T17:00:00Z,2026-02-16T12:30:00Z,201,202,Overophedning - nedlukning
+CP059,AC22,overophedning,1,2026-02-11T16:00:00Z,2026-02-14T19:15:00Z,2026-02-15T05:45:00Z,201,202,Overophedning - nedlukning
+CP092,DC50,stroemforsyning,1,2026-02-10T22:45:00Z,2026-02-14T19:15:00Z,2026-02-15T17:00:00Z,501,502,Strømforsyningsfejl - stander offline
+CP069,DC150,overophedning,1,2026-02-10T23:00:00Z,2026-02-14T20:30:00Z,2026-02-17T02:45:00Z,201,202,Overophedning - nedlukning
+CP006,AC22,kontaktorfejl,0,,2026-02-14T22:45:00Z,2026-02-15T20:15:00Z,,402,Kontaktorfejl - nedlukning
+CP029,DC50,overophedning,1,2026-02-11T19:15:00Z,2026-02-15T16:00:00Z,2026-02-18T11:45:00Z,201,202,Overophedning - nedlukning
+CP082,DC50,overophedning,1,2026-02-11T03:30:00Z,2026-02-15T16:45:00Z,2026-02-15T23:45:00Z,201,202,Overophedning - nedlukning
+CP055,DC50,isolationsfejl,0,,2026-02-16T03:30:00Z,2026-02-17T07:45:00Z,,302,Isolationsfejl - nedlukning
+CP015,DC50,isolationsfejl,0,,2026-02-16T16:45:00Z,2026-02-18T23:15:00Z,,302,Isolationsfejl - nedlukning
+CP031,AC22,isolationsfejl,1,2026-02-14T21:00:00Z,2026-02-17T14:30:00Z,2026-02-18T19:45:00Z,301,302,Isolationsfejl - nedlukning
+CP016,AC22,stroemforsyning,1,2026-02-12T17:45:00Z,2026-02-17T15:45:00Z,2026-02-19T01:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP034,DC150,stroemforsyning,1,2026-02-15T14:15:00Z,2026-02-17T21:00:00Z,2026-02-20T15:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP045,DC50,stroemforsyning,1,2026-02-16T14:45:00Z,2026-02-17T23:00:00Z,2026-02-20T08:15:00Z,501,502,Strømforsyningsfejl - stander offline
+CP071,AC22,stroemforsyning,1,2026-02-13T17:30:00Z,2026-02-18T06:15:00Z,2026-02-19T07:30:00Z,501,502,Strømforsyningsfejl - stander offline
+CP147,AC22,stroemforsyning,1,2026-02-16T05:30:00Z,2026-02-19T01:15:00Z,2026-02-19T18:00:00Z,501,502,Strømforsyningsfejl - stander offline
+CP140,AC22,overophedning,1,2026-02-17T15:45:00Z,2026-02-19T13:15:00Z,2026-02-20T05:00:00Z,201,202,Overophedning - nedlukning
+CP061,AC22,isolationsfejl,0,,2026-02-19T21:45:00Z,2026-02-22T07:15:00Z,,302,Isolationsfejl - nedlukning
+CP108,AC22,kontaktorfejl,0,,2026-02-20T11:45:00Z,2026-02-20T23:15:00Z,,402,Kontaktorfejl - nedlukning
+CP048,DC150,isolationsfejl,1,2026-02-17T08:45:00Z,2026-02-20T14:00:00Z,2026-02-22T00:45:00Z,301,302,Isolationsfejl - nedlukning
+CP138,AC22,isolationsfejl,1,2026-02-16T13:45:00Z,2026-02-20T17:00:00Z,2026-02-23T02:15:00Z,301,302,Isolationsfejl - nedlukning
+CP127,DC50,overophedning,1,2026-02-18T10:45:00Z,2026-02-20T23:00:00Z,2026-02-23T19:15:00Z,201,202,Overophedning - nedlukning
+CP039,DC50,kontaktorfejl,1,2026-02-18T23:15:00Z,2026-02-21T13:45:00Z,2026-02-21T21:30:00Z,401,402,Kontaktorfejl - nedlukning
+CP068,AC22,stroemforsyning,0,,2026-02-21T23:00:00Z,2026-02-24T14:00:00Z,,502,Strømforsyningsfejl - stander offline
+CP010,AC22,overophedning,1,2026-02-19T07:15:00Z,2026-02-22T02:00:00Z,2026-02-24T00:45:00Z,201,202,Overophedning - nedlukning
+CP104,AC22,isolationsfejl,1,2026-02-20T07:45:00Z,2026-02-22T02:15:00Z,2026-02-23T00:45:00Z,301,302,Isolationsfejl - nedlukning
+CP112,AC22,stroemforsyning,1,2026-02-18T07:15:00Z,2026-02-23T01:00:00Z,2026-02-23T21:30:00Z,501,502,Strømforsyningsfejl - stander offline
+CP036,DC50,overophedning,1,2026-02-20T06:30:00Z,2026-02-23T05:30:00Z,2026-02-26T00:00:00Z,201,202,Overophedning - nedlukning
+CP033,AC22,overophedning,1,2026-02-19T06:00:00Z,2026-02-23T10:15:00Z,2026-02-25T03:30:00Z,201,202,Overophedning - nedlukning
+CP022,DC50,kontaktorfejl,1,2026-02-20T14:30:00Z,2026-02-24T03:00:00Z,2026-02-24T23:30:00Z,401,402,Kontaktorfejl - nedlukning
+CP141,DC50,stroemforsyning,1,2026-02-20T04:00:00Z,2026-02-24T04:00:00Z,2026-02-26T19:15:00Z,501,502,Strømforsyningsfejl - stander offline
+CP027,AC22,kontaktorfejl,1,2026-02-21T16:30:00Z,2026-02-24T07:00:00Z,2026-02-25T04:15:00Z,401,402,Kontaktorfejl - nedlukning
+CP123,AC22,overophedning,1,2026-02-21T18:30:00Z,2026-02-24T10:15:00Z,2026-02-26T09:45:00Z,201,202,Overophedning - nedlukning
+CP070,AC22,kontaktorfejl,0,,2026-02-24T19:00:00Z,2026-02-26T07:30:00Z,,402,Kontaktorfejl - nedlukning
+CP083,DC50,stroemforsyning,1,2026-02-22T00:15:00Z,2026-02-25T01:00:00Z,2026-02-27T04:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP055,DC50,isolationsfejl,0,,2026-02-25T04:00:00Z,2026-02-26T20:15:00Z,,302,Isolationsfejl - nedlukning
+CP116,AC22,overophedning,1,2026-02-22T10:30:00Z,2026-02-25T07:30:00Z,2026-02-26T02:45:00Z,201,202,Overophedning - nedlukning
+CP080,DC50,stroemforsyning,1,2026-02-23T11:30:00Z,2026-02-25T18:15:00Z,2026-02-28T15:45:00Z,501,502,Strømforsyningsfejl - stander offline
+CP056,AC22,stroemforsyning,0,,2026-02-25T22:45:00Z,2026-02-27T03:45:00Z,,502,Strømforsyningsfejl - stander offline
+CP038,AC22,kontaktorfejl,0,,2026-02-26T07:15:00Z,2026-02-28T00:30:00Z,,402,Kontaktorfejl - nedlukning
+CP052,DC50,stroemforsyning,1,2026-02-24T02:00:00Z,2026-02-26T07:45:00Z,2026-02-27T23:30:00Z,501,502,Strømforsyningsfejl - stander offline
+CP143,DC150,stroemforsyning,1,2026-02-23T20:15:00Z,2026-02-26T11:00:00Z,2026-02-28T04:00:00Z,501,502,Strømforsyningsfejl - stander offline
+CP053,AC22,kontaktorfejl,1,2026-02-24T21:30:00Z,2026-02-26T18:30:00Z,2026-02-28T15:45:00Z,401,402,Kontaktorfejl - nedlukning
+CP094,AC22,stroemforsyning,1,2026-02-24T01:30:00Z,2026-02-28T01:15:00Z,2026-03-02T00:00:00Z,501,502,Strømforsyningsfejl - stander offline
+CP008,AC22,overophedning,0,,2026-02-28T06:30:00Z,2026-03-02T00:00:00Z,,202,Overophedning - nedlukning
+CP074,AC22,stroemforsyning,0,,2026-02-28T16:30:00Z,2026-03-01T03:00:00Z,,502,Strømforsyningsfejl - stander offline

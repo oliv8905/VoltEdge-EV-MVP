@@ -4,6 +4,7 @@ Kør fra projektroden:  python scripts/train_failure_model.py
 """
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -15,6 +16,7 @@ from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results"
+MODEL_DIR = ROOT / "models"
 H = pd.Timedelta("24h")
 VAL_START = pd.Timestamp("2026-02-02", tz="UTC")   # sidste 10 af de 42 dage
 TEST_START = pd.Timestamp("2026-02-12", tz="UTC")  # efter de første 42 dage
@@ -131,12 +133,13 @@ def main():
     train = ds[ds["tidspunkt"] < TEST_START - H]
     test = ds[(ds["tidspunkt"] >= TEST_START) & (ds["tidspunkt"] <= end - H)]
 
-    results, val_f2 = [], {}
+    results, val_f2, fitted = [], {}, {}
     for name, model in models().items():
         model.fit(fit[cols], fit["y"])
         thr, val_f2[name] = best_f2(val["y"], model.predict_proba(val[cols])[:, 1])
         model.fit(train[cols], train["y"])
         p = model.predict_proba(test[cols])[:, 1]
+        fitted[name] = (model, thr)
         res = evaluate(name, test, p >= thr, faults, end)
         prec, rec, _ = precision_recall_curve(test["y"], p)
         res.update(taerskel=thr, val_f2=val_f2[name],
@@ -156,6 +159,11 @@ def main():
             + table.set_index("model").T.to_string()
             + f"\n\nValgt model (højest F2 på validering): {chosen}\n")
     (OUT / "model_resultater.txt").write_text(text, encoding="utf-8")
+    # Gem den valgte model, så løsningen (SklearnFailurePredictor) kan bruge den
+    MODEL_DIR.mkdir(exist_ok=True)
+    model, thr = fitted[chosen]
+    joblib.dump({"model": model, "threshold": float(thr), "features": cols},
+                MODEL_DIR / "failure_model.joblib")
     print(text)
 
 
