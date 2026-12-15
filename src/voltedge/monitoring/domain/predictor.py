@@ -48,9 +48,15 @@ class FailureMonitor:
     def __init__(self, predictor: FailurePredictor) -> None:
         self._predictor = predictor
 
+    def check_with_risk(self, charger: Charger, readings: Sequence[TelemetryReading],
+                        at: datetime) -> tuple[FailureRisk, Alarm | None]:
+        """Som check, men giver også risikoen tilbage (til API-svar og logning)."""
+        risk = self._predictor.assess(readings)
+        alarm = None
+        if risk.is_high and charger.open_alarm is None:
+            alarm = charger.raise_alarm(PREDICTED_FAILURE, at)
+        return risk, alarm
+
     def check(self, charger: Charger, readings: Sequence[TelemetryReading],
               at: datetime) -> Alarm | None:
-        risk = self._predictor.assess(readings)
-        if risk.is_high and charger.open_alarm is None:
-            return charger.raise_alarm(PREDICTED_FAILURE, at)
-        return None
+        return self.check_with_risk(charger, readings, at)[1]

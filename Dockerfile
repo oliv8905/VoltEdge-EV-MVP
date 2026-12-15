@@ -8,6 +8,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src ./src
+COPY models ./models
 ENV PYTHONPATH=/app/src
 USER app
 EXPOSE 8000
