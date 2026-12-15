@@ -11,6 +11,7 @@ Forretningsregler (håndhæves HER, ikke i API'et):
 """
 
 import math
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
@@ -49,8 +50,9 @@ class TelemetryReading:
     power_kw: float
     voltage_v: float
     current_a: float | None = None  # findes ikke i alle datakilder
-    error_code: str | None = None  # None = ingen fejl
+    error_code: str | None = None  # None = ingen fejl. En fejlkode åbner en alarm
     heartbeat_ok: bool = True  # False = standeren udeblev med sit heartbeat
+    warning_code: str | None = None  # tidligt varsel: åbner IKKE en alarm, men bruges af modellen
 
     def __post_init__(self) -> None:
         # Regel 2a: tallene skal være endelige og ikke negative
@@ -69,6 +71,8 @@ class TelemetryReading:
         # En fejlkode må ikke være tom tekst (None = ingen fejl)
         if self.error_code is not None and not self.error_code.strip():
             raise InvalidTelemetryReadingError("error_code må ikke være tom")
+        if self.warning_code is not None and not self.warning_code.strip():
+            raise InvalidTelemetryReadingError("warning_code må ikke være tom")
 
 
 @dataclass
@@ -94,6 +98,15 @@ class Charger:
         self.status = ChargerStatus.AVAILABLE
         self.last_reading: TelemetryReading | None = None
         self._alarms: list[Alarm] = []  # privat, så udefra ikke kan omgå reglerne
+
+    @classmethod
+    def restore(cls, charger_id: str, alarms: Iterable[Alarm]) -> "Charger":
+        """Genopbyg en stander fra gemte alarmer (bruges af repositoryet, ikke af forretningslogik)."""
+        charger = cls(charger_id)
+        charger._alarms = list(alarms)
+        if charger.open_alarm:
+            charger.status = ChargerStatus.FAULTED
+        return charger
 
     @property
     def alarms(self) -> tuple[Alarm, ...]:

@@ -24,7 +24,7 @@ def readings_to_frame(readings: Sequence[TelemetryReading]) -> pd.DataFrame:
         "effekt_kw": [r.power_kw for r in readings],
         "spaending_v": [r.voltage_v for r in readings],
         "heartbeat": [int(r.heartbeat_ok) for r in readings],
-        "fejlkode": [1 if r.error_code else 0 for r in readings],
+        "fejlkode": [1 if (r.error_code or r.warning_code) else 0 for r in readings],
     }).drop_duplicates("tidspunkt").set_index("tidspunkt")
     end = rows.index.max().floor(STEP)
     grid = pd.date_range(end=end, periods=2 * STEPS_24H + 1, freq=STEP)
