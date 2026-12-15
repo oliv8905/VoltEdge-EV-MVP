@@ -15,7 +15,13 @@ def test_fejlkode_nul_bliver_til_ingen_fejl():
 
 
 def test_fejlkode_tal_bliver_til_tekst():
-    assert reading_from_row({**RAEKKE, "fejlkode": "401"}).error_code == "401"
+    r = reading_from_row({**RAEKKE, "fejlkode": "402"})
+    assert r.error_code == "402" and r.warning_code is None
+
+
+def test_varselskode_bliver_ikke_en_fejlkode():
+    r = reading_from_row({**RAEKKE, "fejlkode": "401"})
+    assert r.error_code is None and r.warning_code == "401"
 
 
 def test_heartbeat_oversaettes():

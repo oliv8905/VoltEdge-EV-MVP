@@ -68,10 +68,43 @@ def test_standere_er_uafhaengige():
     assert service.charger("CP-2").open_alarm is None
 
 
-def test_gamle_maalinger_fjernes():
-    predictor = FakePredictor(0.1)
-    service = TelemetryService(FailureMonitor(predictor))
+def test_kun_de_seneste_48_timer_bruges_til_forudsigelsen():
+    set_laengder = []
+
+    class RecordingPredictor(FakePredictor):
+        def assess(self, readings):
+            set_laengder.append(len(readings))
+            return super().assess(readings)
+
+    service = TelemetryService(FailureMonitor(RecordingPredictor(0.1)))
     antal = int(HISTORY / timedelta(minutes=15)) + 50
     for i in range(antal):
         service.ingest("CP-1", reading(i))
-    assert len(service._history["CP-1"]) <= int(HISTORY / timedelta(minutes=15)) + 1
+    assert max(set_laengder) <= int(HISTORY / timedelta(minutes=15)) + 1
+
+
+def test_samme_maaling_to_gange_gemmes_kun_en_gang():
+    service = TelemetryService()
+    first = service.ingest("CP-1", reading(0, error_code="401"))
+    second = service.ingest("CP-1", reading(0, error_code="401"))
+    assert first.duplicate is False and second.duplicate is True
+    assert len(service.charger("CP-1").alarms) == 1
+
+
+def test_kvittering_lukker_alarmen_og_en_ny_kan_aabnes():
+    service = TelemetryService()
+    service.ingest("CP-1", reading(0, error_code="402"))
+    service.close_alarm("CP-1", START + timedelta(hours=1))
+    assert service.charger("CP-1").open_alarm is None
+    service.ingest("CP-1", reading(10, error_code="402"))
+    assert len(service.charger("CP-1").alarms) == 2
+
+
+def test_risikovurderinger_gemmes():
+    from voltedge.monitoring.application.store import InMemoryMonitoringStore
+
+    store = InMemoryMonitoringStore()
+    service = TelemetryService(FailureMonitor(FakePredictor(0.1)), store)
+    for i in range(MIN_READINGS + 2):
+        service.ingest("CP-1", reading(i))
+    assert len(store.risks) == 3
