@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from voltedge.monitoring.acl import split_code  # noqa: E402
+from voltage.monitoring.acl import split_code
 
 
 @dataclass
@@ -35,7 +35,7 @@ class Job:
 
 
 def parse_time(text: str) -> datetime:
-    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+    return datetime.fromisoformat(text)
 
 
 def read_faults(path: Path) -> list[dict]:
