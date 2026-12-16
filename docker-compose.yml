@@ -4,7 +4,12 @@ services:
     env_file: .env
     volumes:
       - dbdata:/var/lib/postgresql/data
-      - ./infra/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      # Filerne køres i navnerækkefølge ved første opstart (tomt volume)
+      - ./infra/db/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+      - ./infra/db/analytics.sql:/docker-entrypoint-initdb.d/20-analytics.sql:ro
+    # Kun fra din egen computer (127.0.0.1), så Power BI kan læse databasen
+    ports:
+      - "127.0.0.1:5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
       interval: 5s
